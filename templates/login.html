@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Mahasiswa - Flask</title>
+    <script src="{{ url_for('static', filename='hello.js') }}"></script>
+</head>
+<body>
+    <h2>Form Login</h2>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="{{ url_for('login') }}" method="POST">
+        <p>
+            <label for="nama">Nama:</label><br>
+            <input type="text" id="nama" name="nama" value="Gusty Try Zaldhy Pramana" required>
+        </p>
+        <p>
+            <label for="nim">NIM:</label><br>
+            <input type="text" id="nim" name="nim" value="20250140156" required>
+        </p>
+        <p>
+            <button type="submit">Login</button>
+        </p>
+    </form>
+</body>
+</html>
